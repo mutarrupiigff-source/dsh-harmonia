@@ -1,0 +1,14 @@
+node_modules/
+.local/
+dist/
+check/
+*.log
+*.webm
+__pycache__/
+fonts/*.ttf
+src/media.js
+*.blend1
+.env
+.env.*
+models/
+.DS_Store

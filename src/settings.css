@@ -1,0 +1,518 @@
+/* Native settings roles are kept intact. Only skin this dialog, never payment or login portals. */
+body[data-harmonia] [class*='_overlay']:has(> [data-shortcut-modal='settings']) {
+  backdrop-filter: blur(10px) saturate(0.78);
+  background: #0f1d352d;
+}
+body[data-harmonia] [data-shortcut-modal='settings'][role='dialog'] {
+  --hr-fog: linear-gradient(180deg, #f5f9fffc 1%, #f6f9fdf2 33%, #f4f7fcda 60%, #f3f7fa92 85%, #fff5ed51);
+  color: var(--hr-ink);
+  background:
+    var(--hr-fog),
+    var(--hr-landscape) center bottom/100% 72% no-repeat,
+    var(--hr-base);
+  border: 1px solid var(--hr-edge);
+  border-radius: 30px;
+  box-shadow:
+    0 35px 100px #0c1c3838,
+    0 3px 16px #26375318,
+    inset 0 0 0 1px var(--hr-edge);
+  overflow: hidden;
+}
+body[data-harmonia][data-ds-dark-theme] [data-shortcut-modal='settings'][role='dialog'] {
+  --hr-fog: linear-gradient(180deg, #121a26fc 0%, #151f2df0 34%, #192232a3 63%, #17202b52 88%, #12192844);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] > :is([class$='_navTitle'], nav) {
+  background: linear-gradient(102deg, var(--hr-thin), transparent);
+  box-shadow: inset -1px 0 var(--hr-edge);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [data-slot='settings.header'] {
+  font-weight: 630;
+  color: var(--hr-ink);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class*='_navTitle'] {
+  font-size: 21px;
+  font-weight: 630;
+  letter-spacing: 0.02em;
+  padding-left: 23px;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class*='_navTitle']::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  display: inline-block;
+  vertical-align: middle;
+  background: var(--hr-huawei) center/contain no-repeat;
+  margin-right: 9px;
+}
+body[data-harmonia][data-ds-dark-theme] [data-shortcut-modal='settings'] [class*='_navTitle']::before {
+  filter: brightness(1.5);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] nav button {
+  color: var(--hr-txt);
+  border-radius: 16px;
+  font-weight: 455;
+  min-height: 43px;
+  transition: background 0.18s;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] nav button [class*='_navIcon'] {
+  color: inherit;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] nav button:hover {
+  background: var(--hr-thin);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] nav button[aria-current='true'] {
+  background: var(--hr-milk);
+  color: var(--hr-ruby);
+  font-weight: 605;
+  box-shadow:
+    inset 0 0 0 1px var(--hr-edge),
+    var(--hr-drop);
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  nav
+  button[aria-current='true']
+  [class*='_navLabel'] {
+  color: inherit;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [class$='_header']
+  :is([class$='_close'], [class*='_outline']) {
+  border-radius: 100px;
+  background: var(--hr-thin);
+  color: var(--hr-txt);
+  border: 1px solid var(--hr-edge2);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_header'] button:hover {
+  background: var(--hr-milk);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_options'] {
+  background: none;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [data-slot='settings.section']
+  :is([class$='_card'], [class*='_balanceCard'], [class*='_rowCard'], [class*='_signedOut'][aria-label]) {
+  background: var(--hr-milk);
+  border: 1px solid var(--hr-edge);
+  border-radius: 22px;
+  box-shadow: var(--hr-drop);
+  backdrop-filter: blur(24px);
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [data-slot='settings.section']
+  [class$='_card']:has([class$='_identity']) {
+  background:
+    linear-gradient(115deg, var(--hr-milk) 15%, var(--hr-thin) 90%),
+    var(--hr-view) right 58%/100% auto;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_identity'] [class$='_avatar'] {
+  box-shadow:
+    0 2px 9px var(--hr-soft),
+    0 0 0 3px var(--hr-milk);
+  color: var(--hr-ruby);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_balanceCard'] [class$='_amount'] {
+  font-size: 24px;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  color: var(--hr-ink);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_balanceCard'] [class*='_linkButton'] {
+  border-radius: 22px;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_balanceCard'] [class*='_primary'] {
+  background: #bf102e;
+  color: #fff;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [data-slot='settings.section'] :is(h2, h3) {
+  color: var(--hr-ink);
+  font-weight: 610;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] h3[class$='_groupTitle'] {
+  padding-left: 5px;
+  letter-spacing: 0.02em;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] :is([class$='_group'], [class$='_row']) {
+  border-color: var(--hr-edge2);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_menuTrigger'] {
+  border-radius: 13px;
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class$='_secondaryButton'] {
+  border-radius: 14px;
+  background: var(--hr-cool);
+}
+body[data-harmonia] [data-shortcut-modal='settings'] [class*='_cubeRow'] > button[class*='_themeCube'] {
+  border-radius: 16px;
+  border: 1px solid var(--hr-edge2);
+  padding-top: 5px;
+  overflow: hidden;
+  font-weight: 540;
+  transition:
+    box-shadow 0.18s,
+    transform 0.16s;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [class*='_cubeRow']
+  > button[class*='_themeCube']:first-child {
+  background:
+    linear-gradient(#ffffff12, #ffffff52),
+    var(--hr-day) center/100% 100%;
+  color: #142139;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [class*='_cubeRow']
+  > button[class*='_themeCube']:nth-child(2) {
+  background: var(--hr-dusk) center/100% 100%;
+  color: #fff;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [class*='_cubeRow']
+  > button[class*='_themeCube']:nth-child(3) {
+  background: linear-gradient(112deg, #f3f5fa 8%, #dae3ef 69%, #384355 69.5%, #172232);
+  color: #182437;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [class*='_cubeRow']
+  > button[class*='_themeCube']
+  > * {
+  color: inherit;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [class*='_cubeRow']
+  > button[class*='_themeCube'][aria-pressed='true'] {
+  outline: 2px solid var(--hr-ruby);
+  outline-offset: 2px;
+}
+body[data-harmonia]
+  [data-shortcut-modal='settings']
+  [class*='_cubeRow']
+  > button[class*='_themeCube']:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--hr-drop);
+}
+/* One appearance control surface shared between the true settings section and the reading view. */
+body[data-harmonia] dialog.ha-sheet[data-screen='room'] {
+  width: min(552px, 94vw);
+  padding: 22px 23px 19px;
+  background: var(--hr-base);
+  color: var(--hr-ink);
+  border: 1px solid var(--hr-edge);
+  border-radius: 29px;
+}
+@media (min-width: 1100px) {
+  body[data-harmonia] dialog.ha-sheet[data-screen='room'] {
+    width: min(466px, 39vw);
+    margin: auto 26px auto auto;
+    background: var(--hr-mica);
+    backdrop-filter: blur(34px);
+  }
+  body[data-harmonia] dialog.ha-sheet[data-screen='room']::backdrop {
+    background: #121a2413;
+    backdrop-filter: none;
+  }
+}
+body[data-harmonia] dialog[data-screen='room'] .ha-title {
+  margin: 0 0 15px 3px;
+}
+body[data-harmonia] dialog[data-screen='room'] .ha-title h2 {
+  font-size: 21px;
+  font-weight: 620;
+}
+body[data-harmonia] dialog[data-screen='room'] .ha-round {
+  background: var(--hr-milk);
+}
+body[data-harmonia] .hr-config {
+  font: 400 14px/1.5 var(--ha-font);
+  color: var(--hr-ink);
+  text-align: left;
+  display: block;
+  padding: 0 0 3px;
+  container: hr-options/inline-size;
+}
+body[data-harmonia] .hr-native {
+  padding: 9px 0 16px;
+}
+body[data-harmonia] .hr-config .hr-post {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  padding: 21px 24px;
+  height: 153px;
+  border-radius: 23px;
+  background:
+    linear-gradient(112deg, #06102099, #141b2b15 70%),
+    var(--hr-dusk) right 62% / cover;
+  box-shadow: var(--hr-drop);
+  color: white;
+}
+body[data-harmonia] .hr-config .hr-post h2 {
+  font-size: 26px;
+  letter-spacing: 0.045em;
+  font-weight: 595;
+  color: white !important;
+  margin: 0 0 5px;
+  line-height: 1.32;
+}
+body[data-harmonia] .hr-config .hr-post span {
+  font-size: 12px;
+  font-weight: 430;
+  color: #eef1f7;
+}
+body[data-harmonia] .hr-config .hr-post .hr-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  background: #ffffff17;
+  border-radius: 50%;
+  border: 1px solid #ffffff36;
+}
+body[data-harmonia] .hr-config .hr-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 19px 3px 10px;
+}
+body[data-harmonia] .hr-config .hr-label h3 {
+  font-weight: 586;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+}
+body[data-harmonia] .hr-config .hr-label button {
+  font: 460 13px/1.7 var(--ha-font);
+  border: none;
+  background: transparent;
+  color: var(--hr-ruby);
+}
+body[data-harmonia] .hr-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  padding: 2px 2px 0;
+}
+body[data-harmonia] .hr-config button.hr-sample {
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  font: 470 14px/1.5 var(--ha-font);
+  border-radius: 13px;
+}
+body[data-harmonia] .hr-config .hr-sample i {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.87;
+  min-height: 48px;
+  display: block;
+  background: var(--hr-view) center/cover no-repeat;
+  box-shadow: inset 0 0 0 1px var(--hr-edge2);
+  border-radius: 13px;
+}
+body[data-harmonia] .hr-config .hr-sample[data-hr='ribbon'] i {
+  background-image: var(--ha-image);
+  background-position: 92% center;
+}
+body[data-harmonia] .hr-config .hr-sample[data-hr='paper'] i {
+  background: linear-gradient(180deg, var(--hr-surface), var(--hr-cool));
+}
+body[data-harmonia] .hr-config .hr-sample i svg {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 21px;
+  height: 21px;
+  border: 2px solid white;
+  border-radius: 50%;
+  padding: 2px;
+  background: #c61133;
+  stroke: white;
+  opacity: 0;
+}
+body[data-harmonia] .hr-config .hr-sample[aria-pressed='true'] i svg {
+  opacity: 1;
+}
+body[data-harmonia] .hr-config .hr-sample[aria-pressed='true'] {
+  font-weight: 600;
+  color: var(--hr-ruby);
+}
+body[data-harmonia] .hr-config .hr-sample[aria-pressed='true'] i {
+  outline: 2px solid var(--hr-ruby);
+  outline-offset: 2px;
+}
+body[data-harmonia] .hr-config .hr-sample:focus-visible {
+  outline: 2px dashed var(--hr-ink);
+  outline-offset: 5px;
+}
+body[data-harmonia] .hr-options {
+  padding: 0 18px;
+  margin-top: 15px;
+  background: var(--hr-milk);
+  box-shadow: var(--hr-drop);
+  border-radius: 19px;
+  backdrop-filter: blur(20px);
+}
+body[data-harmonia] .hr-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  justify-content: space-between;
+  min-height: 65px;
+  padding: 14px 0;
+}
+body[data-harmonia] .hr-option + .hr-option {
+  border-top: 1px solid var(--hr-edge2);
+}
+body[data-harmonia] .hr-option strong {
+  font-size: 15px;
+  font-weight: 530;
+  display: block;
+}
+body[data-harmonia] .hr-option small {
+  font-size: 12px;
+  color: var(--hr-dim);
+  margin-top: 3px;
+  display: block;
+}
+body[data-harmonia] .hr-range {
+  gap: 16px;
+  min-height: 58px;
+}
+body[data-harmonia] .hr-range strong {
+  white-space: nowrap;
+}
+body[data-harmonia] .hr-range input {
+  margin: 0 0 0 auto;
+  min-width: 40px;
+  max-width: 68%;
+  width: 100%;
+  height: 20px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+body[data-harmonia] .hr-range input::-webkit-slider-runnable-track {
+  height: 5px;
+  background: linear-gradient(to right, var(--hr-lip) var(--position), var(--hr-graph) var(--position));
+  border-radius: 9px;
+}
+body[data-harmonia] .hr-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 1px 5px #10101f3b,
+    inset 0 0 0 1px #0f182417;
+  margin-top: -6.5px;
+}
+body[data-harmonia] .hr-range output {
+  font-size: 13px;
+  width: 38px;
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--hr-dim);
+}
+body[data-harmonia] .hr-range:has(:disabled) {
+  opacity: 0.59;
+}
+body[data-harmonia] .hr-range input:disabled {
+  cursor: default;
+  --hr-lip: var(--hr-graph);
+}
+body[data-harmonia] .hr-config button.hr-switch {
+  width: 42px;
+  height: 25px;
+  border-radius: 16px;
+  padding: 3px;
+  background: #949aa6b0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+body[data-harmonia] .hr-config button.hr-switch i {
+  height: 19px;
+  width: 19px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 0.23s;
+}
+body[data-harmonia] .hr-config button.hr-switch[aria-pressed='true'] {
+  background: #c81638;
+}
+body[data-harmonia] .hr-config button.hr-switch[aria-pressed='true'] i {
+  transform: translateX(17px);
+}
+body[data-harmonia] .hr-config .hr-notice {
+  display: block;
+  color: var(--hr-dim);
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+  margin: 16px 0 0;
+}
+body[data-harmonia] .hr-native .hr-notice {
+  background: var(--hr-milk);
+  border-radius: 14px;
+  padding: 4px 9px;
+  font-size: 12px;
+  width: fit-content;
+  margin-inline: auto;
+}
+@container hr-options (max-width:408px) {
+  body[data-harmonia] .hr-config .hr-post {
+    height: 128px;
+    padding: 17px;
+  }
+  body[data-harmonia] .hr-range {
+    gap: 8px;
+  }
+  body[data-harmonia] .hr-option strong {
+    font-size: 14px;
+  }
+  body[data-harmonia] .hr-config .hr-post h2 {
+    font-size: 22px;
+  }
+  body[data-harmonia] .hr-swatches {
+    gap: 8px;
+  }
+  body[data-harmonia] .hr-options {
+    padding-inline: 13px;
+  }
+  body[data-harmonia] .hr-config .hr-notice span {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  body[data-harmonia] [data-shortcut-modal='settings'][role='dialog'] {
+    border-radius: 0;
+  }
+  body[data-harmonia] [data-shortcut-modal='settings'] [class*='_navTitle']::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-harmonia] :is(.hr-tools, .hr-config, [data-slot='sidebar.session.action']) *,
+  body[data-harmonia] [data-slot='main.conversation'] > [data-phase='active']::before {
+    transition: none !important;
+  }
+}

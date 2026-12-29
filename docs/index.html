@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>山海有鸿 · 万象之境 | DeepSeek Harness</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #edf1f6;
+      color: #142539;
+      font:
+        15px/1.55 'HarmonyOS Sans SC',
+        'Microsoft YaHei UI',
+        sans-serif;
+      transition:
+        background 0.35s,
+        color 0.35s;
+    }
+    main {
+      margin: auto;
+      width: min(96vw, 1520px, calc(150vh - 210px));
+      min-width: min(96vw, 760px);
+      padding: clamp(12px, 2.4vh, 30px) 0 28px;
+    }
+    header,
+    nav,
+    footer,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-weight: 640;
+      letter-spacing: 0.05em;
+      font-size: clamp(19px, 2.3vw, 30px);
+      margin: 0;
+    }
+    h1::before {
+      content: '';
+      display: inline-block;
+      width: 0.68em;
+      height: 0.68em;
+      background: linear-gradient(135deg, #ff8259, #b3082c);
+      border-radius: 50%;
+      margin-right: 0.45em;
+    }
+    small {
+      font-size: 12px;
+      opacity: 0.75;
+    }
+    nav {
+      justify-content: start;
+      gap: 5px;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 7px 14px;
+      cursor: pointer;
+      border-radius: 21px;
+    }
+    button:hover {
+      background: #a6b3c033;
+    }
+    button[aria-pressed='true'] {
+      background: #a10f29;
+      color: white;
+    }
+    button:focus-visible {
+      outline: 2px solid #ea425b;
+      outline-offset: 3px;
+    }
+    figure {
+      aspect-ratio: 1.6;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      margin: 14px 0 15px;
+      box-shadow: 0 8px 36px #031e361c;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      position: absolute;
+      inset: 0;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    #day {
+      clip-path: inset(0 calc(100% - var(--n)) 0 0);
+    }
+    #pin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--n);
+      width: 2px;
+      background: #fffffff5;
+      box-shadow: 0 0 5px #0005;
+    }
+    #pin:before {
+      content: '‹　›';
+      position: absolute;
+      top: 50%;
+      left: 1px;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      width: 41px;
+      height: 41px;
+      border-radius: 100px;
+      display: grid;
+      place-items: center;
+      color: #27384e;
+      font: bold 18px Arial;
+      box-shadow: 0 3px 13px #18253455;
+    }
+    input {
+      position: absolute;
+      appearance: none;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: ew-resize;
+      margin: 0;
+      opacity: 0;
+      touch-action: pan-y;
+    }
+    input::-webkit-slider-thumb {
+      appearance: none;
+      width: 1px;
+      height: 1px;
+    }
+    figure:focus-within {
+      outline: 2px solid #c12340;
+      outline-offset: 4px;
+    }
+    footer p {
+      margin: 8px 0;
+      max-width: 64ch;
+      font-size: 14px;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    body.night {
+      background: #081828;
+      color: #edf4fa;
+    }
+    body.night button[aria-pressed='true'] {
+      background: #f2ded7;
+      color: #541627;
+    }
+    @media (max-width: 690px) {
+      main {
+        width: 94vw;
+      }
+      button {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      header small {
+        display: none;
+      }
+      header,
+      footer {
+        gap: 5px;
+      }
+      figure {
+        border-radius: 10px;
+      }
+      #pin:before {
+        font-size: 13px;
+        width: 27px;
+        height: 27px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body {
+        transition: none;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>山海有鸿</h1>
+      <small>万象之境 · DeepSeek Harness</small>
+      <nav aria-label="查看界面"></nav>
+    </header>
+    <figure style="--n: 55%">
+      <img id="base" alt="" /><img id="day" alt="" /><i id="pin" aria-hidden="true"></i
+      ><input aria-label="拖动比较晨曦和星河" type="range" min="0" max="100" value="55" />
+    </figure>
+    <footer>
+      <div class="bar">
+        <button id="compare" aria-pressed="true">昼夜对照</button><span id="pairs"></span>
+      </div>
+      <a id="full" target="_blank" rel="noopener">看大图 ↗</a>
+    </footer>
+    <footer>
+      <p aria-live="polite"></p>
+      <div><a href="https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip">下载 Windows 版</a>　<a href="https://github.com/mutarrupiigff-source/dsh-harmonia">GitHub ↗</a></div>
+    </footer>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      fig = $('figure'),
+      handle = $('input'),
+      base = $('#base'),
+      day = $('#day'),
+      pin = $('#pin')
+    const modes = [
+      ['对话', 'sunrise', 'moon', '左右拖动，比较同一条回答在晨曦与星河里的样子。'],
+      ['新会话', 'morningHome', 'noonHome', '把时光拨到清晨或午前，展品和输入框始终在原位。'],
+      ['沉浸阅读', 'moon', 'reading', '左侧是普通阅读，右侧是手动开启沉浸阅读后的同一页。'],
+      ['外观', 'settings', 'time', '左侧是完整设置，右侧是对话里的快捷面板。'],
+      ['随行码', 'select', 'transfer', '左侧选中一句话，右侧扫码带走。长文按字节自动分段。'],
+    ]
+    const times = [
+      ['晨曦', 'sunrise'],
+      ['晴岚', 'clear'],
+      ['晚照', 'glow'],
+      ['星河', 'moon'],
+    ]
+    const path = (k) => 'screens/' + k + '.webp'
+    function choose(i) {
+      const [name, left, right, tip] = modes[i]
+      document
+        .querySelectorAll('nav button')
+        .forEach((b, n) => b.setAttribute('aria-pressed', String(i === n)))
+      base.src = path(right)
+      base.alt = name + ' 右图'
+      day.src = path(left)
+      day.alt = name + ' 左图'
+      $('#full').href = day.src
+      handle.value = i === 0 ? 55 : 50
+      handle.setAttribute('aria-label', tip)
+      for (const el of [day, pin, handle]) el.hidden = false
+      day.style.display = pin.style.display = ''
+      document.body.classList.toggle('night', i === 2)
+      $('#compare').setAttribute('aria-pressed', String(i === 0))
+      for (const b of document.querySelectorAll('#pairs button')) b.setAttribute('aria-pressed', 'false')
+      $('p').textContent = tip
+      update()
+    }
+    function update() {
+      fig.style.setProperty('--n', handle.value + '%')
+      $('#full').href = handle.value >= 50 ? day.src : base.src
+    }
+    handle.oninput = update
+    $('#compare').onclick = () => choose(0)
+    for (const [i, [label]] of modes.entries()) {
+      const b = document.createElement('button')
+      b.textContent = label
+      b.onclick = () => choose(i)
+      $('nav').append(b)
+    }
+    for (const [label, k] of times) {
+      const b = document.createElement('button')
+      b.textContent = label
+      b.onclick = () => {
+        choose(0)
+        day.style.display = pin.style.display = 'none'
+        handle.hidden = true
+        base.src = path(k)
+        base.alt = label
+        $('#compare').setAttribute('aria-pressed', 'false')
+        b.setAttribute('aria-pressed', 'true')
+        $('p').textContent = '同一条会话 · ' + label
+        $('#full').href = base.src
+        document.body.classList.toggle('night', k === 'moon')
+      }
+      $('#pairs').append(b)
+    }
+    choose(0)
+  </script>
+</html>

@@ -1,0 +1,635 @@
+/* The landscape is a series of paint layers, with one visible horizon.
+   No timer-driven canvas in active conversations. */
+body[data-harmonia] {
+  --wx-mist: url('__MIST__');
+  --wx-stars: url('__STARS__');
+  --wx-warm: rgb(255 138 71 / calc(0.37 * var(--wx-heat)));
+  --wx-haze: rgb(255 207 157 / calc(0.47 * var(--wx-heat)));
+  --wx-face: #f7f9fb;
+  --wx-alpha: var(--wx-night);
+  --wx-cloud: color-mix(in srgb, var(--wx-face) 91%, transparent);
+  --wx-gold: #ffe4a6;
+  --wx-rim: #f98b5e;
+
+  --wx-art: -webkit-cross-fade(var(--wx-mist), var(--wx-stars), var(--wx-alpha));
+  --wx-halo: radial-gradient(
+    circle at var(--wx-x) var(--wx-y),
+    var(--wx-gold) 0%,
+    #ffcd8d 1.36%,
+    var(--wx-rim) 2.48%,
+    #fff8d3ad 2.58%,
+    #ffca844f 2.78%,
+    #ffcc6e22 3%,
+    transparent 6.25%,
+    #facc8d7a 6.34%,
+    transparent 6.48%
+  );
+  --wx-sky:
+    var(--wx-halo), radial-gradient(ellipse 60% 36% at 86% 48%, var(--wx-warm), transparent),
+    linear-gradient(0deg, transparent 10%, var(--wx-haze) 52%, transparent 93%), var(--wx-art);
+  --wx-mountain: var(--wx-mist);
+  --wx-base: #edf3fa;
+  --wx-ink: #172839;
+  --wx-light: #ffffffc9;
+  --wx-nav: #f5f8fcca;
+  --wx-vellum: #fcfdfff1;
+  --wx-muted: #536377;
+  --wx-shade: 0 12px 34px #1c304317, 0 1px 5px #12295308;
+  --hr-ruby: #b31031;
+  --hr-ink: var(--wx-ink);
+  --hr-dim: var(--wx-muted);
+}
+body[data-harmonia][data-ds-dark-theme] {
+  --wx-face: #0e1929;
+  --wx-base: #0c182a;
+  --wx-mountain: var(--wx-stars);
+  --wx-alpha: calc(0.78 + var(--wx-night) * 0.22);
+  --wx-warm: rgb(248 118 85 / calc(0.35 * var(--wx-heat)));
+  --wx-haze: rgb(154 104 99 / calc(0.27 * var(--wx-heat)));
+  --wx-light: #112235c9;
+  --wx-nav: #121f30db;
+  --wx-vellum: #0d1b2af0;
+  --wx-muted: #bdc9d9;
+  --wx-ink: #f4f7fb;
+  --hr-ink: var(--wx-ink);
+  --hr-dim: var(--wx-muted);
+  --wx-shade: 0 10px 36px #0002;
+}
+body[data-harmonia][data-wx-orb='moon'] {
+  --wx-gold: #fff;
+  --wx-rim: #dceeff;
+  --wx-halo: radial-gradient(
+    circle at var(--wx-x) var(--wx-y),
+    #fffffc 0%,
+    #d0e7ff 2.09%,
+    #abdeff4a 2.24%,
+    transparent 6%,
+    #c5e7ff41 6.1%,
+    transparent 6.2%
+  );
+}
+body[data-harmonia][data-hr-mode='mist'] {
+  --hr-landscape: var(--wx-mountain);
+}
+body[data-harmonia] [data-slot='main.conversation'] > [data-phase='active'] {
+  background-color: var(--wx-base);
+}
+body[data-harmonia][data-hr-mode='mist'] [data-slot='main.conversation'] > [data-phase='active']::before {
+  background-image: var(--wx-sky);
+  background-size: 100% 100%;
+  background-position: center bottom;
+}
+/* Dissolve the paper's outer edges. Text stays on a near-opaque field,
+   even at the extremes of the light-on-dark and dark-on-light palettes. */
+body[data-harmonia] [data-hr-page]::before {
+  --wx-feather: clamp(46px, 11vw, 240px);
+  left: calc(var(--hr-left) - var(--wx-feather));
+  width: calc(var(--hr-width) + 2 * var(--wx-feather));
+  top: 0;
+  bottom: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  background: var(--wx-cloud);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #00000035 calc(var(--wx-feather) * 0.32),
+    #000e calc(var(--wx-feather) * 0.85),
+    #000 var(--wx-feather),
+    #000 calc(100% - var(--wx-feather)),
+    #000e calc(100% - var(--wx-feather) * 0.85),
+    #00000035 calc(100% - var(--wx-feather) * 0.32),
+    transparent
+  );
+  transition: opacity 0.5s;
+}
+body[data-harmonia] [data-slot='main.conversation'] > [data-phase='active']::before {
+  transition: opacity 0.65s cubic-bezier(0.22, 0.7, 0.29, 1);
+}
+body[data-harmonia] [data-phase='active'] [data-slot='conversation.header'] > header {
+  background: linear-gradient(180deg, var(--wx-vellum), var(--wx-nav));
+  box-shadow: none;
+  border-color: transparent;
+}
+body[data-harmonia] [data-hr-page] {
+  overflow: clip;
+}
+body[data-harmonia]
+  [data-phase='active']
+  [data-chat-flow]
+  [class*='_markdown']
+  > :is(h1, h2, h3)::before {
+  width: 9px;
+  height: 9px;
+  vertical-align: 0.13em;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fc905d 0%, #c41034 74%);
+  margin-right: 10px;
+}
+body[data-harmonia] [data-session-panel] {
+  background: var(--wx-nav);
+  border: 1px solid var(--hr-edge);
+  box-shadow: 0 1px 16px #13203009;
+  border-radius: 16px;
+}
+body[data-harmonia] [data-phase='active'] [data-message-bubble] {
+  background: color-mix(in srgb, var(--hr-milk) 87%, #fb6d66);
+  box-shadow: none;
+  border-radius: 20px 20px 5px 20px;
+}
+body[data-harmonia] [data-phase='active'] [data-composer-card='true'] {
+  background: var(--wx-light);
+  border: 1px solid var(--hr-edge);
+  border-radius: 23px;
+  box-shadow:
+    var(--wx-shade),
+    inset 0 1px 0 var(--hr-edge);
+}
+body[data-harmonia] [data-phase='active'] [data-composer-dock] {
+  background: transparent;
+  box-shadow: none;
+}
+body[data-harmonia] [data-phase='active'] [data-chat-flow] .md-code-block {
+  border-radius: 12px;
+}
+body[data-harmonia] [data-phase='active'] [data-chat-flow] table {
+  background: var(--wx-light);
+}
+body[data-harmonia] [data-phase='active'] [data-chat-flow] table th {
+  background: color-mix(in srgb, var(--hr-cool) 92%, #a8bbd5);
+}
+body[data-harmonia] .hr-tools {
+  gap: 4px;
+}
+body[data-harmonia] .hr-tools button {
+  background: none;
+  box-shadow: none;
+}
+body[data-harmonia] .hr-tools button[aria-pressed='true'] {
+  background: var(--hr-tint);
+  color: var(--hr-ruby);
+}
+body[data-harmonia][data-wx-read='soft'] [data-slot='main.conversation'] > [data-phase='active']::before {
+  opacity: calc(var(--hr-strength) * 0.23);
+}
+body[data-harmonia][data-wx-read='full'] [data-slot='main.conversation'] > [data-phase='active']::before {
+  opacity: 0;
+}
+body[data-harmonia][data-wx-read='full'] [data-slot='main.conversation'] > [data-phase='active'] {
+  background: var(--wx-face);
+}
+body[data-harmonia][data-wx-read='full'] [data-hr-page]::before {
+  opacity: 0;
+}
+body[data-harmonia] [data-session-panel],
+body[data-harmonia] .ha-badge {
+  transition: opacity 0.45s;
+}
+body[data-harmonia]:not([data-wx-read='off'])
+  :is(.ha-badge, [data-session-panel]):not(:hover, :focus-within) {
+  opacity: 0.74;
+}
+body[data-harmonia][data-wx-read='full'] [data-slot='sidebar'] > div {
+  background: var(--wx-face);
+}
+body[data-harmonia] [data-slot='sidebar'] > div {
+  background:
+    linear-gradient(180deg, var(--wx-vellum) 0%, var(--wx-nav) 48%, var(--wx-light) 100%),
+    var(--hr-landscape) left bottom/auto 64% no-repeat,
+    var(--wx-face);
+  box-shadow: inset -1px 0 var(--hr-edge2);
+}
+body[data-harmonia] [data-slot='sidebar.session.action'] > button {
+  border-radius: 16px;
+  min-height: 43px;
+}
+body[data-harmonia] [data-slot='sidebar'] [role='treeitem'][aria-selected='true'] {
+  box-shadow: none;
+  background: var(--hr-tint);
+}
+@container ha-side (min-width:348px) {
+  body[data-harmonia] [data-slot='sidebar'] [class*='_brandIdentity']::after {
+    flex-basis: 124px;
+    width: 124px;
+  }
+}
+@container ha-side (max-width:155px) {
+  body[data-harmonia] [data-slot='sidebar.session.action'] > button {
+    border-radius: 50%;
+    min-height: 36px;
+  }
+}
+@media (max-width: 1150px) {
+  body[data-harmonia] [data-phase='active'] [data-hr-page]::before {
+    --wx-feather: 46px;
+  }
+}
+@media (max-width: 720px) {
+  body[data-harmonia] .hr-tools {
+    gap: 0;
+  }
+  body[data-harmonia] .hr-tools button {
+    width: 27px;
+  }
+  body[data-harmonia] .hr-tools button:last-child {
+    display: none;
+  }
+}
+
+/* The time card and the panorama share the same sun. */
+body[data-harmonia] .ha-home .wx-touch {
+  font-size: 14px;
+  gap: 8px;
+  color: var(--ha-tone);
+  font-weight: 470;
+  letter-spacing: 0.04em;
+}
+body[data-harmonia] .ha-home .wx-touch:hover {
+  color: var(--ha-red);
+}
+body[data-harmonia] .ha-home .wx-touch time {
+  font-variant-numeric: tabular-nums;
+}
+body[data-harmonia][data-hr-mode='mist'] .ha-backdrop {
+  background:
+    linear-gradient(105deg, var(--wx-vellum), var(--wx-nav) 38%, transparent 77%), var(--wx-sky);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: var(--wx-face);
+}
+body[data-harmonia][data-hr-mode='paper'] .ha-backdrop {
+  background: var(--wx-face);
+}
+body[data-harmonia][data-wx-orb='moon'][data-hr-mode='mist'] .ha-backdrop {
+  background: linear-gradient(105deg, #031425a1, #071a3238 56%, transparent), var(--wx-sky);
+  background-size: 100% 100%;
+}
+body[data-harmonia][data-wx-orb='moon'][data-hr-mode='mist'] .ha-home {
+  --ha-tone: #dfedff;
+  --ha-primary: #fff;
+  --ha-glass: #0b1f37d9;
+  --ha-panel: #1b2a3c;
+  --ha-rule: #ffffff44;
+  --ha-red: #ffd2c8;
+}
+body[data-harmonia][data-wx-orb='moon'][data-hr-mode='mist'] .ha-home .ha-brand svg {
+  color: #ff5362;
+}
+body[data-harmonia][data-hr-mode='mist']:not([data-ds-dark-theme])
+  [data-slot='main.conversation']
+  > [data-phase='active']::before {
+  background-image:
+    var(--wx-halo),
+    radial-gradient(ellipse 66% 48% at 83% 45%, var(--wx-warm), transparent),
+    linear-gradient(0deg, transparent 10%, var(--wx-haze) 50%, transparent 94%),
+    -webkit-cross-fade(var(--wx-mist), var(--wx-stars), calc(var(--wx-night) * 0.34));
+}
+body[data-harmonia] .ha-home .ha-intro h1 {
+  letter-spacing: 0.02em;
+  font-weight: 650;
+}
+body[data-harmonia] .ha-home .ha-quote {
+  font-size: clamp(15px, 1.52cqw, 24px);
+  font-weight: 400;
+}
+body[data-harmonia] .ha-action .ha-primary {
+  background: linear-gradient(105deg, #990b28, #cc1836);
+  color: white;
+}
+body[data-harmonia] .ha-action .ha-alternate {
+  background: var(--wx-light);
+  color: var(--hr-ink);
+}
+body[data-harmonia] .ha-badge {
+  margin-inline: 5px;
+}
+body[data-harmonia] .ha-badge > button {
+  height: 50px;
+  background: var(--wx-light);
+  box-shadow: var(--hr-drop);
+  color: var(--hr-ink);
+  border-radius: 0 0 18px 18px;
+  gap: 9px;
+}
+body[data-harmonia] .ha-badge > button em {
+  font-size: 16px;
+  align-self: center;
+  text-shadow: none;
+  color: var(--hr-ink);
+}
+body[data-harmonia] .ha-badge > button small {
+  display: none;
+}
+body[data-harmonia] .ha-badge > button .ha-orb {
+  width: 24px;
+  height: 24px;
+  background: conic-gradient(var(--hr-ruby) var(--arc, 0%), var(--hr-edge2) 0);
+  color: var(--hr-ruby);
+}
+body[data-harmonia] .ha-badge > button .ha-orb::before {
+  background: var(--hr-milk);
+}
+body[data-harmonia] .ha-badge .ha-orb svg {
+  width: 16px;
+  height: 16px;
+}
+body[data-harmonia] .wx-timecard {
+  display: flex;
+  width: 100%;
+  background: linear-gradient(100deg, #061228db, #0b213969 65%, #11335514), var(--wx-sky);
+  background-size: 100% 100%;
+  background-position: center;
+  min-height: 95px;
+  justify-content: space-between;
+  padding: 15px 13px 15px 16px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  border-radius: 18px 18px 0 0;
+}
+body[data-harmonia] .wx-timecard i {
+  display: none;
+}
+body[data-harmonia] .wx-timecard > span {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+}
+body[data-harmonia] .wx-timecard .wx-sundial {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+body[data-harmonia] .wx-sundial time {
+  font: 460 28px/1.4 var(--ha-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+body[data-harmonia] .wx-sundial b {
+  font: 540 13px var(--ha-font);
+  letter-spacing: 0.16em;
+}
+body[data-harmonia] .wx-timecard svg {
+  transition: transform 0.2s;
+}
+body[data-harmonia] .wx-timecard:hover svg {
+  transform: translateX(3px);
+}
+body[data-harmonia] .wx-weather {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #ffffffed;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px #0005;
+}
+body[data-harmonia] .hr-config .hr-post {
+  height: 139px;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(104deg, #021730bd 2%, #14203717 80%), var(--wx-sky);
+  background-size: 100% 100%;
+  border-radius: 18px;
+}
+body[data-harmonia] .hr-config .hr-post .wx-sunset {
+  display: none;
+}
+body[data-harmonia] .hr-config .hr-post h2 {
+  margin: 7px 0 5px;
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+}
+body[data-harmonia] .hr-config .hr-post h2 span {
+  font: 600 24px/1.3 var(--ha-font);
+  color: white;
+}
+body[data-harmonia] .hr-config .hr-post h2 time {
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+}
+body[data-harmonia] .wx-caption {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+body[data-harmonia] .wx-hours {
+  padding: 15px 15px 10px;
+  background: var(--hr-milk);
+  margin: 10px 0;
+  border-radius: 17px;
+  box-shadow: var(--hr-drop);
+}
+body[data-harmonia] .wx-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+body[data-harmonia] .wx-heading strong {
+  font-weight: 550;
+  font-size: 15px;
+}
+body[data-harmonia] .wx-hours .wx-local {
+  background: var(--hr-soft);
+  font-size: 12px;
+  border-radius: 14px;
+  color: var(--hr-dim);
+  padding: 5px 12px;
+}
+body[data-harmonia] .wx-hours button[aria-pressed='true'] {
+  color: var(--hr-ruby);
+  background: var(--hr-tint);
+}
+body[data-harmonia] .wx-hours input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  outline-offset: 3px;
+  background: transparent;
+  height: 24px;
+}
+body[data-harmonia] .wx-hours input::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #11243e 0%,
+    #6d7fa7 19%,
+    #f4996b 26%,
+    #fadb9e 31%,
+    #97c2ec 49%,
+    #add4e4 61%,
+    #ed9975 72%,
+    #cb6075 77%,
+    #514d82 83%,
+    #102540 100%
+  );
+}
+body[data-harmonia] .wx-hours input::-webkit-slider-thumb {
+  appearance: none;
+  background: white;
+  border: 1px solid #16283924;
+  width: 21px;
+  height: 21px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #16294552;
+}
+body[data-harmonia] .wx-shifts,
+.wx-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body[data-harmonia] .wx-shifts button {
+  font-size: 13px;
+  line-height: 1.75;
+  padding: 2px 9px;
+  border-radius: 12px;
+  color: var(--hr-dim);
+}
+body[data-harmonia] .wx-shifts button:hover {
+  background: var(--hr-soft);
+  color: var(--hr-ruby);
+}
+body[data-harmonia] .hr-swatches {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+body[data-harmonia] .hr-config .hr-sample[data-hr='mist'] i {
+  background: var(--wx-sky);
+  background-size: 100% 100%;
+}
+body[data-harmonia] .hr-config .hr-sample[data-hr='alpine'] i {
+  background-image: var(--hr-view);
+}
+body[data-harmonia] .wx-pages {
+  justify-content: center;
+  margin: 10px 0;
+  gap: 16px;
+  font-size: 13px;
+}
+body[data-harmonia] .wx-carry:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: fixed;
+  z-index: 9999;
+  cursor: pointer;
+  background: var(--hr-ink);
+  color: var(--wx-face);
+  border: 0;
+  box-shadow: var(--hr-tray);
+  padding: 9px 16px;
+  border-radius: 21px;
+  font-size: 13px;
+}
+body[data-harmonia] .ha-sheet[data-screen='wall'] .ha-period {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+body[data-harmonia] .ha-sheet[data-screen='wall'] .ha-period button {
+  padding-inline: 12px;
+}
+@container ha-side (max-width:220px) {
+  body[data-harmonia] .wx-timecard {
+    min-height: 60px;
+    padding: 6px 10px;
+  }
+  body[data-harmonia] .wx-weather,
+  body[data-harmonia] .wx-timecard svg {
+    display: none;
+  }
+  body[data-harmonia] .wx-timecard time {
+    font-size: 21px;
+  }
+  body[data-harmonia] .ha-badge > button {
+    padding: 6px;
+    justify-content: space-between;
+  }
+  body[data-harmonia] .ha-badge > button strong {
+    font-size: 12px;
+  }
+}
+@media (max-height: 670px) {
+  body[data-harmonia] .wx-timecard {
+    min-height: 58px;
+    padding-block: 8px;
+  }
+  body[data-harmonia] .wx-weather {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-harmonia] [data-slot='main.conversation'] > [data-phase='active']::before {
+    transition: none;
+  }
+}
+
+body[data-harmonia] .hr-config button.hr-sample {
+  min-width: 0;
+}
+body[data-harmonia] .hr-config .hr-sample i {
+  min-height: 38px;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+@container hr-options (max-width:305px) {
+  body[data-harmonia] .hr-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-harmonia] .wx-shifts button {
+    padding-inline: 3px;
+  }
+  body[data-harmonia] .wx-heading strong {
+    font-size: 14px;
+  }
+  body[data-harmonia] .wx-hours {
+    padding: 10px;
+  }
+}
+@media (max-width: 720px) {
+  body[data-harmonia] [data-phase='active'] [data-hr-page]::before {
+    -webkit-mask: none;
+  }
+  body[data-harmonia][data-wx-orb='moon'] [data-phase='active'] [data-hr-page]::before {
+    background: var(--wx-vellum);
+  }
+}
+body[data-harmonia] dialog.ha-sheet[data-screen='qr'] {
+  background:
+    linear-gradient(165deg, var(--wx-vellum) 29%, var(--wx-light)),
+    var(--wx-mountain) right bottom/auto 44% no-repeat,
+    var(--wx-face);
+}
+body[data-harmonia] dialog.ha-sheet[data-screen='qr'] .ha-primary {
+  background: linear-gradient(115deg, #9e0828, #ca1b34);
+  color: white;
+}
+body[data-harmonia] .ha-sheet[data-screen='qr'] .ha-code {
+  position: relative;
+}
+body[data-harmonia] .ha-sheet[data-screen='qr'] .ha-line {
+  justify-content: center;
+}
+body[data-harmonia] .ha-sheet[data-screen='qr'] .ha-code canvas {
+  box-shadow: var(--wx-shade);
+  border: 5px solid white;
+}
+body[data-harmonia] .ha-sheet[data-screen='qr'] .ha-placeholder {
+  color: var(--hr-dim);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-harmonia] :is(.ha-badge, .wx-timecard svg, [data-session-panel]),
+  body[data-harmonia] [data-hr-page]::before {
+    transition: none;
+  }
+}
