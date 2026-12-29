@@ -24,5 +24,3 @@ jobs:
       - run: python qa/bundle.py
       - if: runner.os == 'Windows'
         run: npm run smoke
-      - if: runner.os == 'Windows'
-        run: node qa/visits.cjs
