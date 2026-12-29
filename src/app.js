@@ -785,13 +785,13 @@ export function mount(bridge) {
   function help() {
     show(
       'help',
-      '<div class="ha-about"><b>万象之境</b><p>山海有鸿 · Harmonia　/　1.0.0</p></div>' +
+      '<div class="ha-about"><b>万象之境</b><p>Harmonia · 鸿蒙非凡　/　1.0.0</p></div>' +
         '<p>' +
         (hasFonts
           ? '本主题使用 HarmonyOS Sans。© 2021 Huawei Device Co., Ltd.'
           : '本构建使用系统字体。') +
         '</p>' +
-        '<p>山海有鸿，万象共生。万象之境是 Harmonia 为 DeepSeek Harness 打造的第一款鸿蒙美学主题。</p>' +
+        '<p>让 DeepSeek，也有鸿蒙的美。「万象之境」是 Harmonia 为 DeepSeek Harness 打造的首款主题。</p>' +
         '<p>拖动山间时光，预览一日的光线。点击「随本地时间」恢复自动变化，明暗外观可独立切换。</p>' +
         '<p>展品可以拖动、滚轮缩放和双击复位。打开「空间拆解」，点部件名称或直接点展开的零件。可用左右方向键旋转，按 Home 复位。</p>' +
         '<p>' +

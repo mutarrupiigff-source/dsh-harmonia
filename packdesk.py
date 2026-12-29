@@ -19,7 +19,7 @@ if not defined HARMONIA_TEST pause
 exit /b %result%
 '''
  (dest/(title+'.cmd')).write_bytes(code.replace(chr(10),chr(13)+chr(10)).encode('ascii'))
-(dest/'先读我.txt').write_text(r'''山海有鸿 · 万象之境 1.0.0
+(dest/'先读我.txt').write_text(r'''Harmonia · 鸿蒙非凡 · 万象之境 1.0.0
 
 保留整个解压目录。保存草稿并完全退出 DeepSeek Harness 后，双击「安装或升级万象之境.cmd」。重开一条已有会话，用右上角山景图标直接调节。亦可从设置进入「万象外观」。
 「回退本次升级.cmd」恢复安装前的《星环之下》0.3.0。如果此前没有本皮肤，只卸载本版。其他皮肤与修改版需手动处理。日夜配色会同步 DSH 外观，卸载后保留用户偏好。
@@ -29,7 +29,7 @@ exit /b %result%
 启用前请先关闭其他占用新会话首页的皮肤。手动安装到 DSH Web 版可在本文件夹使用下方命令。
 dsh plugin --profile web add ./dsh-harmonia-1214-1.0.0.tgz --offline --ignore-scripts
 
-山海有鸿 · Harmonia
+Harmonia · 鸿蒙非凡
 https://github.com/mutarrupiigff-source/dsh-harmonia
 ''',encoding='utf-8-sig')
 with zipfile.ZipFile(dest.parent/'万象之境-1.0.0-Windows.zip','w',zipfile.ZIP_DEFLATED) as z:

@@ -1,10 +1,10 @@
 <div align="center">
 
-# 山海有鸿 · Harmonia
+# Harmonia · 鸿蒙非凡
 
-**我为华为鸿蒙设计了一款 DeepSeek Harness 皮肤。**
+**让 DeepSeek，也有鸿蒙的美。**
 
-万象之境 1.0　·　新会话里的这部手机，可以亲手拆开。
+万象之境 1.0　·　为华为花粉打造的 DeepSeek Harness 开源皮肤
 
 [**在线拆手机 ↗**](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)　 ·　 [**下载 Windows 版**](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip)　 ·　 [**拖动看昼夜**](https://mutarrupiigff-source.github.io/dsh-harmonia/#chat)　 ·　 [Web 版与三维工程](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0)　 ·　 [安装与回退](#安装与回退)
 
@@ -13,6 +13,8 @@
 </div>
 
 ## 从这枚八边形镜圈开始
+
+新会话里的这部手机，可以亲手拆开。灵感来自华为 Mate 90 RS 非凡大师的瑞红与星钻镜圈。
 
 [点开三维展厅](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)，看镜圈抬起，红色后盖移开，三枚镜头、铜线圈和双层主板在眼前一层层排开。拖动底部的进度条，随时停在你想看的那一层。
 

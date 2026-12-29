@@ -1,4 +1,4 @@
-# 山海有鸿 · Harmonia
+# Harmonia · 鸿蒙非凡
 
 代码、原创日轮图形与参数化模型使用 MIT 许可。山水与红绸原画由 OpenAI 内置 imagegen 生成。
 

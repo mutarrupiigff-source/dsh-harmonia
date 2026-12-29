@@ -116,7 +116,7 @@ if (showroom) {
 const m = {
   name,
   version,
-  description: '山海有鸿 · 万象之境。昼夜云海、沉浸阅读、随行码与三维拆解。',
+  description: 'Harmonia · 鸿蒙非凡 · 万象之境。昼夜云海、沉浸阅读、随行码与三维拆解。',
   type: 'module',
   main: 'lib/index.js',
   exports: {
@@ -142,7 +142,7 @@ pack(
     {
       id: name,
       name: '万象之境',
-      displayName: '山海有鸿 · 万象之境',
+      displayName: 'Harmonia · 鸿蒙非凡 · 万象之境',
       version,
       accent: '#bc1530',
       description: m.description,
@@ -180,7 +180,7 @@ const note =
 pack('NOTICE.md', note)
 write(
   'HARMONIA-1214.html',
-  '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>山海有鸿 · 万象之境 | 离线展厅</title><body><script>' +
+  '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Harmonia · 鸿蒙非凡 · 万象之境 | 离线展厅</title><body><script>' +
     code.replace(/<\/script/gi, '<\\/script') +
     '\nharmonia.mount()</script><template>' +
     note.replace(/&/g, '&amp;').replace(/</g, '&lt;') +
