@@ -6,6 +6,7 @@
   "description": "万象之境 · A time-aware landscape and reading tools for DeepSeek Harness",
   "scripts": {
     "build": "node build.cjs",
+    "showroom": "node build.cjs --showroom",
     "test": "node --test qa/logic.test.cjs",
     "smoke": "node smoke.cjs",
     "pack:win": "node build.cjs && python pack.py && python packdesk.py",

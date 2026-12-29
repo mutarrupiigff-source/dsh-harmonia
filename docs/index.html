@@ -49,6 +49,16 @@
       border-radius: 50%;
       margin-right: 0.45em;
     }
+    .play {
+      color: white;
+      background: linear-gradient(120deg,#b4082a,#951129);
+      border-radius: 24px;
+      padding: 9px 18px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 5px 16px #95112922;
+    }
+    .play:hover { background: #92081e }
     small {
       font-size: 12px;
       opacity: 0.75;
@@ -194,11 +204,14 @@
     <header>
       <h1>山海有鸿</h1>
       <small>万象之境 · DeepSeek Harness</small>
+      <a class="play" href="phone/#unfold">亲手拆开手机 ↗</a>
+    </header>
+    <header style="margin-top:12px">
       <nav aria-label="查看界面"></nav>
     </header>
     <figure style="--n: 55%">
       <img id="base" alt="" /><img id="day" alt="" /><i id="pin" aria-hidden="true"></i
-      ><input aria-label="拖动比较晨曦和星河" type="range" min="0" max="100" value="55" />
+      ><input aria-label="拖动比较整机和拆解全景" type="range" min="0" max="100" value="55" />
     </figure>
     <footer>
       <div class="bar">
@@ -219,6 +232,7 @@
       day = $('#day'),
       pin = $('#pin')
     const modes = [
+      ['手机拆解', 'morningHome', 'exploded', '向左拖动，从新会话切到拆解全景。点「亲手拆开手机」可以单独转动每个零件。'],
       ['对话', 'sunrise', 'moon', '左右拖动，比较同一条回答在晨曦与星河里的样子。'],
       ['新会话', 'morningHome', 'noonHome', '把时光拨到清晨或午前，展品和输入框始终在原位。'],
       ['沉浸阅读', 'moon', 'reading', '左侧是普通阅读，右侧是手动开启沉浸阅读后的同一页。'],
@@ -242,12 +256,12 @@
       day.src = path(left)
       day.alt = name + ' 左图'
       $('#full').href = day.src
-      handle.value = i === 0 ? 55 : 50
+      handle.value = i === 0 ? 96 : i === 1 ? 55 : 50
       handle.setAttribute('aria-label', tip)
       for (const el of [day, pin, handle]) el.hidden = false
       day.style.display = pin.style.display = ''
-      document.body.classList.toggle('night', i === 2)
-      $('#compare').setAttribute('aria-pressed', String(i === 0))
+      document.body.classList.toggle('night', i === 3)
+      $('#compare').setAttribute('aria-pressed', String(i === 1))
       for (const b of document.querySelectorAll('#pairs button')) b.setAttribute('aria-pressed', 'false')
       $('p').textContent = tip
       update()
@@ -257,7 +271,7 @@
       $('#full').href = handle.value >= 50 ? day.src : base.src
     }
     handle.oninput = update
-    $('#compare').onclick = () => choose(0)
+    $('#compare').onclick = () => choose(1)
     for (const [i, [label]] of modes.entries()) {
       const b = document.createElement('button')
       b.textContent = label
@@ -268,7 +282,7 @@
       const b = document.createElement('button')
       b.textContent = label
       b.onclick = () => {
-        choose(0)
+        choose(1)
         day.style.display = pin.style.display = 'none'
         handle.hidden = true
         base.src = path(k)
@@ -281,6 +295,6 @@
       }
       $('#pairs').append(b)
     }
-    choose(0)
+    choose(location.hash === '#chat' ? 1 : 0)
   </script>
 </html>

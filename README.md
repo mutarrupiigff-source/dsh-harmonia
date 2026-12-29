@@ -2,19 +2,36 @@
 
 # 山海有鸿 · Harmonia
 
-**山海有鸿，万象共生。**
+**我为华为鸿蒙设计了一款 DeepSeek Harness 皮肤。**
 
-万象之境 1.0　·　为 DeepSeek Harness 打造的鸿蒙美学主题
+万象之境 1.0　·　新会话里的这部手机，可以亲手拆开。
 
-[**下载 Windows 版**](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip)　 ·　 [**拖动看昼夜**](https://mutarrupiigff-source.github.io/dsh-harmonia/)　 ·　 [Web 版与三维工程](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0)　 ·　 [安装与回退](#安装与回退)
+[**在线拆手机 ↗**](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)　 ·　 [**下载 Windows 版**](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip)　 ·　 [**拖动看昼夜**](https://mutarrupiigff-source.github.io/dsh-harmonia/#chat)　 ·　 [Web 版与三维工程](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0)　 ·　 [安装与回退](#安装与回退)
 
-[![从晨曦到星河，同一页对话里的一天](docs/screens/daylight.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/)
-
-*A day in the mountains, inside DeepSeek Harness.*
+[![清晨 06:25，瑞红概念手机悬在新会话的云海上。点击转动手机](docs/screens/morningHome.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/)
 
 </div>
 
-清晨六点二十五分，松梢上方升起一轮太阳。滚动长文，山色就淡入雾里。出门前，选中回答里最有用的几句，扫到手机上。
+## 从这枚八边形镜圈开始
+
+[点开三维展厅](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)，看镜圈抬起，红色后盖移开，三枚镜头、铜线圈和双层主板在眼前一层层排开。拖动底部的进度条，随时停在你想看的那一层。
+
+[![空间拆解全景，点击直接进入互动拆解](docs/screens/exploded.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)
+
+| 影像镜组 | 麒麟芯片 |
+| --- | --- |
+| ![镜组的三条光路](docs/screens/lens.webp) | ![以麒麟为灵感的芯片分层](docs/screens/kirin.webp) |
+| 把长焦转到侧面，看看光路在哪里拐弯。 | 从「双层主板」点「走近麒麟」，再把封装一层层拉开。 |
+
+想换个角度？回到[整机](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/)，试试瑞红、皓白、玄黑三种配色。翻到正面，屏幕上还藏着一个时间。
+
+[三维模型源码](src/atelier.js)　·　[交互与视角](src/viewer.js)　·　[下载三维工程](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0)
+
+## 开始对话，山色随时间变化
+
+进入对话后，三维画布会移除。清晨六点二十五分，松梢上方升起一轮太阳。滚动长文，山色就淡入雾里。出门前，选中回答里最有用的几句，扫到手机上。
+
+[![从晨曦到星河，同一页对话里的一天](docs/screens/daylight.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/#chat)
 
 ## 试试这三件事
 
@@ -27,10 +44,6 @@
 | 选取文字 | 在本机生成随行码 |
 | --- | --- |
 | ![选文](docs/screens/select.webp) | ![扫码带走](docs/screens/transfer.webp) |
-
-新会话里可以转动概念手机、拆解镜组、查看芯片、使用灵感卡和专注计时。无 WebGL 2 时自动显示静态展品。进入已有对话后，皮肤会移除三维画布。
-
-![新会话的精工展品](docs/screens/morningHome.webp)
 
 ## 安装与回退
 
@@ -66,6 +79,7 @@ npm run pack:win
 python qa/bundle.py
 ```
 
+- 运行 `npm run showroom` 更新 `docs/phone` 互动展厅，用 `python -m http.server 8000 --directory docs --bind 127.0.0.1` 预览。浏览器不支持 WebGL 2 时自动使用预渲染图。
 - 源码默认构建系统字体版。需要内置鸿蒙字体时，阅读 [字体许可](fonts/LICENSE_Fonts) 和 [构建说明](fonts/README.md)。未修改的两个原始字体都通过哈希核验后才会打包。
 - `npm run build` 生成 `dist/dsh-harmonia-1214` 与 `dist/HARMONIA-1214.html`。后者是离线展厅和临时便笺，没有模型连接。使用上面的 `pack:win` 还会生成 TGZ 和 Windows 包。
 - 有 Windows Edge 时可运行 `npm run smoke`。安装了 DSH 的 Windows 电脑可用 PowerShell 7 运行 `./qa/run.ps1`。详细流程见 [验证说明](docs/验证.md)。

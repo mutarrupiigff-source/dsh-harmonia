@@ -6,3 +6,4 @@
 *.blend binary
 *.glb binary
 *.mp4 binary
+docs/phone/skin.js linguist-generated=true -diff

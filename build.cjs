@@ -11,7 +11,14 @@ const write = (p, s) => {
   fs.writeFileSync(file, s)
 }
 const pack = (p, s) => write(name + '/' + p, s)
-const pic = (n) => 'data:image/webp;base64,' + read('art/' + n + '.webp', 'base64')
+const showroom = process.argv.includes('--showroom')
+if (showroom && process.argv.includes('--local')) throw Error('The showroom uses public assets only')
+const pictures = new Set()
+const pic = (n) => {
+  if (!showroom) return 'data:image/webp;base64,' + read('art/' + n + '.webp', 'base64')
+  pictures.add(n)
+  return 'media/' + n + '.webp'
+}
 const day = pic('day'),
   night = pic('night'),
   silk = pic('silk'),
@@ -22,7 +29,7 @@ const faces = [
   ['HarmonyOS_Sans.ttf', '72d5adb60242fae60686ca94c27e10b89cb7ed2008531390d3f22ac61ad64593'],
   ['HarmonyOS_Sans_SC.ttf', '8978e05044e7089ad6a9de38c505c8148305607983487435a916d2610700a7ca'],
 ]
-const hasFonts = faces.every(([file]) => fs.existsSync(path.join(root, 'fonts', file)))
+const hasFonts = !showroom && faces.every(([file]) => fs.existsSync(path.join(root, 'fonts', file)))
 if (!hasFonts) console.log('Building the system-font edition')
 const faceData = !hasFonts
   ? ['', '']
@@ -92,6 +99,20 @@ try {
 }
 code = code.replace('__FONT_LATIN__', () => faceData[0]).replace('__FONT_SC__', () => faceData[1])
 if (hasFonts && !code.includes(faceData[1].slice(0, 256))) throw Error('missing font')
+if (showroom) {
+  const dir = path.join(root, 'docs/phone')
+  fs.mkdirSync(path.join(dir, 'media'), { recursive: true })
+  for (const n of pictures)
+    fs.copyFileSync(path.join(root, 'art', n + '.webp'), path.join(dir, 'media', n + '.webp'))
+  const three = read('node_modules/three/LICENSE')
+  fs.writeFileSync(path.join(dir, 'LICENSE.txt'), [
+    read('LICENSE'), read('NOTICE.md'), three,
+    'QR Code Generator for JavaScript, MIT\nCopyright (c) 2009 Kazuhiko Arase',
+    three.slice(three.indexOf('Permission is hereby granted')),
+  ].join('\n\n'))
+  fs.writeFileSync(path.join(dir, 'skin.js'), '/*! npm run showroom | See LICENSE.txt */\n' + code)
+  process.exit(0)
+}
 const m = {
   name,
   version,
