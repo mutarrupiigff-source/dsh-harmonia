@@ -6,24 +6,24 @@
 
 万象之境 1.0　·　新会话里的这部手机，可以亲手拆开。
 
-[**在线拆手机 ↗**](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)　 ·　 [**下载 Windows 版**](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip)　 ·　 [**拖动看昼夜**](https://mutarrupiigff-source.github.io/dsh-harmonia/#chat)　 ·　 [Web 版与三维工程](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0)　 ·　 [安装与回退](#安装与回退)
+[**在线拆手机 ↗**](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/?src=github#unfold)　 ·　 [**下载 Windows 版**](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip)　 ·　 [**拖动看昼夜**](https://mutarrupiigff-source.github.io/dsh-harmonia/?src=github#chat)　 ·　 [Web 版与三维工程](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0)　 ·　 [安装与回退](#安装与回退)
 
-[![清晨 06:25，瑞红概念手机悬在新会话的云海上。点击转动手机](docs/screens/morningHome.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/)
+[![清晨 06:25，瑞红概念手机悬在新会话的云海上。点击转动手机](docs/screens/morningHome.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/?src=github)
 
 </div>
 
 ## 从这枚八边形镜圈开始
 
-[点开三维展厅](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)，看镜圈抬起，红色后盖移开，三枚镜头、铜线圈和双层主板在眼前一层层排开。拖动底部的进度条，随时停在你想看的那一层。
+[点开三维展厅](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/?src=github#unfold)，看镜圈抬起，红色后盖移开，三枚镜头、铜线圈和双层主板在眼前一层层排开。拖动底部的进度条，随时停在你想看的那一层。
 
-[![空间拆解全景，点击直接进入互动拆解](docs/screens/exploded.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold)
+[![空间拆解全景，点击直接进入互动拆解](docs/screens/exploded.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/?src=github#unfold)
 
 | 影像镜组 | 麒麟芯片 |
 | --- | --- |
 | ![镜组的三条光路](docs/screens/lens.webp) | ![以麒麟为灵感的芯片分层](docs/screens/kirin.webp) |
 | 把长焦转到侧面，看看光路在哪里拐弯。 | 从「双层主板」点「走近麒麟」，再把封装一层层拉开。 |
 
-想换个角度？回到[整机](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/)，试试瑞红、皓白、玄黑三种配色。翻到正面，屏幕上还藏着一个时间。
+想换个角度？回到[整机](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/?src=github)，试试瑞红、皓白、玄黑三种配色。翻到正面，屏幕上还藏着一个时间。
 
 [三维模型源码](src/atelier.js)　·　[交互与视角](src/viewer.js)　·　[下载三维工程](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0)
 
@@ -31,7 +31,7 @@
 
 进入对话后，三维画布会移除。清晨六点二十五分，松梢上方升起一轮太阳。滚动长文，山色就淡入雾里。出门前，选中回答里最有用的几句，扫到手机上。
 
-[![从晨曦到星河，同一页对话里的一天](docs/screens/daylight.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/#chat)
+[![从晨曦到星河，同一页对话里的一天](docs/screens/daylight.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/?src=github#chat)
 
 ## 试试这三件事
 
@@ -91,6 +91,8 @@ python qa/bundle.py
 「设置 → 万象外观」可以切换云海、雪谷、赤练、素笺，调整底图浓度和字体，也能关闭选文入口与滚动淡景。定格时间会保留到下次打开。主题写入本机的外观偏好，切换明暗调用 DSH 的主题接口，因此卸载后宿主仍沿用该选择。
 
 皮肤代码没有外部上传服务。取用草稿需主动点击，选文只有在点击「带到手机」时才读入，关闭工具后清空该次内容。扫码传输的是普通文本，不能自动同步手机文件、账号或对话。专注计时和离线便笺随窗口关闭而结束。DSH 自身仍按你的配置联网。
+
+在线展厅和对照页会向 Supabase 发送随机编号、来源分类及拆解、下载和 GitHub 按钮的操作标记，用于按浏览器去重。原始访问记录保留最多 30 天。可在页面底部「统计设置」关闭。便笺、选文、对话及完整来源地址不在统计内容中。桌面插件和离线展厅不加载此脚本。[统计口径与实现](analytics/README.md)
 
 ## 参与
 

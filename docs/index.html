@@ -221,7 +221,7 @@
     </footer>
     <footer>
       <p aria-live="polite"></p>
-      <div><a href="https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip">下载 Windows 版</a>　<a href="https://github.com/mutarrupiigff-source/dsh-harmonia">GitHub ↗</a></div>
+      <div><a data-stat="download" href="https://github.com/mutarrupiigff-source/dsh-harmonia/releases/download/v1.0.0/Harmonia-1.0.0-Windows.zip">下载 Windows 版</a>　<a data-stat="github" href="https://github.com/mutarrupiigff-source/dsh-harmonia">GitHub ↗</a>　<button hidden data-stat-settings>统计设置</button></div>
     </footer>
   </main>
   <script>
@@ -297,4 +297,5 @@
     }
     choose(location.hash === '#chat' ? 1 : 0)
   </script>
+  <script defer src="visits.js"></script>
 </html>

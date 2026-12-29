@@ -8,7 +8,8 @@
     <meta property="og:image" content="https://mutarrupiigff-source.github.io/dsh-harmonia/screens/exploded.webp" />
     <style>
       body { margin: 0; background: #e9edf2 }
-      body .ha-paper .ha-legal { display: flex; justify-content: center; gap: 1.4em; font-size: 13px }
+      body .ha-paper .ha-legal { display: flex; justify-content: center; gap: clamp(7px, 3vw, 18px); font-size: 13px }
+      .ha-legal [data-stat-settings] { padding: 0; background: none; font: inherit; color: inherit; border: none; cursor: pointer }
       .ha-legal a { color: inherit; text-underline-offset: 3px; padding: 3px 0 }
     </style>
   </head>
@@ -20,7 +21,7 @@
       const $ = (s) => document.querySelector(s)
       $('.ha-modeline').textContent = '山海有鸿'
       $('.ha-legal').innerHTML =
-        '<a href="../#chat">看会话效果</a><a href="https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0">下载皮肤</a><a href="https://github.com/mutarrupiigff-source/dsh-harmonia">GitHub ↗</a>'
+        '<a href="../#chat">看会话效果</a><a data-stat="download" href="https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0">下载皮肤</a><a data-stat="github" href="https://github.com/mutarrupiigff-source/dsh-harmonia">GitHub ↗</a><button hidden data-stat-settings>统计设置</button>'
       if (location.hash === '#unfold') {
         let touched = false
         for (const type of ['pointerdown', 'keydown'])
@@ -40,5 +41,6 @@
         ready()
       }
     </script>
+    <script defer src="../visits.js"></script>
   </body>
 </html>
