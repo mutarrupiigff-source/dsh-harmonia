@@ -7,3 +7,4 @@
 *.glb binary
 *.mp4 binary
 docs/phone/skin.js linguist-generated=true -diff
+packages/dsh-harmonia-1214/lib/client.js linguist-generated=true -diff -text

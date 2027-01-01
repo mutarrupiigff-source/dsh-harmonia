@@ -11,6 +11,12 @@
 [![清晨 06:25，瑞红概念手机悬在新会话的云海上。点击转动手机](docs/screens/morningHome.webp)](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/)
 
 </div>
+**HarmonyOS-inspired theme for DeepSeek Harness** · MIT · Independent community project.
+
+Explore an interactive 3D concept phone, time-aware landscape backgrounds, immersive reading and local QR text transfer. The Windows release was tested on DSH 0.3.0-rc.2; a Web plugin archive is also provided. The skin itself does not require additional model API calls.
+
+[Live 3D demo](https://mutarrupiigff-source.github.io/dsh-harmonia/phone/#unfold) · [Release and downloads](https://github.com/mutarrupiigff-source/dsh-harmonia/releases/tag/v1.0.0) · [Report an issue](https://github.com/mutarrupiigff-source/dsh-harmonia/issues/new)
+
 
 ## 从这枚八边形镜圈开始
 

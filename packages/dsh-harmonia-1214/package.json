@@ -1,0 +1,31 @@
+{
+  "name": "dsh-harmonia-1214",
+  "version": "1.0.0",
+  "description": "山海有鸿 · 万象之境。昼夜云海、沉浸阅读、随行码与三维拆解。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./skin.json": "./skin.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ],
+      "platform": "web"
+    }
+  },
+  "license": "SEE LICENSE IN NOTICE.md",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-skin",
+    "deepseek-harness"
+  ]
+}
